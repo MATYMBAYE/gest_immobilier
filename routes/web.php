@@ -1,0 +1,112 @@
+<?php
+
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Agent\DashboardController as AgentDashboardController;
+use App\Http\Controllers\Client\DashboardController as ClientDashboardController;
+use App\Http\Controllers\BienController;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\VisiteController;
+use App\Http\Controllers\TransactionController;
+use Illuminate\Support\Facades\Route;
+
+// Page publique d'accueil
+Route::get('/', function () { return view('home'); })->name('home');
+
+// Profil utilisateur
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+// ============================================================
+// ADMIN
+// ============================================================
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])
+        ->name('admin.dashboard');
+
+    Route::resource('biens', BienController::class);
+    Route::resource('clients', ClientController::class);
+    Route::resource('visites', VisiteController::class);
+    Route::resource('transactions', TransactionController::class);
+
+    Route::get('/reporting', function () {
+        $biens_disponibles = \App\Models\Bien::where('statut','Disponible')->count();
+        $biens_reserves    = \App\Models\Bien::where('statut','Réservé')->count();
+        $biens_vendus      = \App\Models\Bien::whereIn('statut',['Vendu','Loué'])->count();
+        $agents            = \App\Models\User::where('role','agent')->withCount(['agent as biens_count' => function($q){ }])->get();
+        $revenus_mensuels  = \App\Models\Transaction::selectRaw('MONTH(created_at) as mois, SUM(montant) as total')
+                                ->groupByRaw('MONTH(created_at)')->pluck('total','mois');
+        return view('admin.reporting', compact('biens_disponibles','biens_reserves','biens_vendus','agents','revenus_mensuels'));
+    })->name('reporting.index');
+});
+
+// ============================================================
+// AGENT
+// ============================================================
+Route::middleware(['auth', 'role:agent'])->group(function () {
+    Route::get('/agent/dashboard', [AgentDashboardController::class, 'index'])
+        ->name('agent.dashboard');
+
+    Route::resource('agent/biens', BienController::class)
+        ->names([
+            'index'   => 'agent.biens.index',
+            'create'  => 'agent.biens.create',
+            'store'   => 'agent.biens.store',
+            'show'    => 'agent.biens.show',
+            'edit'    => 'agent.biens.edit',
+            'update'  => 'agent.biens.update',
+            'destroy' => 'agent.biens.destroy',
+        ]);
+
+    Route::resource('agent/clients', ClientController::class)
+        ->names([
+            'index'   => 'agent.clients.index',
+            'create'  => 'agent.clients.create',
+            'store'   => 'agent.clients.store',
+            'show'    => 'agent.clients.show',
+            'edit'    => 'agent.clients.edit',
+            'update'  => 'agent.clients.update',
+            'destroy' => 'agent.clients.destroy',
+        ]);
+
+    Route::resource('agent/visites', VisiteController::class)
+        ->names([
+            'index'   => 'agent.visites.index',
+            'create'  => 'agent.visites.create',
+            'store'   => 'agent.visites.store',
+            'show'    => 'agent.visites.show',
+            'edit'    => 'agent.visites.edit',
+            'update'  => 'agent.visites.update',
+            'destroy' => 'agent.visites.destroy',
+        ]);
+
+    Route::resource('agent/transactions', TransactionController::class)
+        ->names([
+            'index'   => 'agent.transactions.index',
+            'create'  => 'agent.transactions.create',
+            'store'   => 'agent.transactions.store',
+            'show'    => 'agent.transactions.show',
+            'edit'    => 'agent.transactions.edit',
+            'update'  => 'agent.transactions.update',
+            'destroy' => 'agent.transactions.destroy',
+        ]);
+});
+
+// ============================================================
+// CLIENT
+// ============================================================
+Route::middleware(['auth', 'role:client'])->group(function () {
+    Route::get('/client/dashboard', [ClientDashboardController::class, 'index'])
+        ->name('client.dashboard');
+
+    Route::get('/client/biens', [BienController::class, 'index'])->name('client.biens.index');
+    Route::get('/client/biens/{bien}', [BienController::class, 'show'])->name('client.biens.show');
+    Route::get('/client/visites', [VisiteController::class, 'index'])->name('client.visites.index');
+    Route::post('/client/visites', [VisiteController::class, 'store'])->name('client.visites.store');
+    Route::get('/client/profil', [ClientController::class, 'show'])->name('client.profil');
+});
+
+require __DIR__.'/auth.php';
