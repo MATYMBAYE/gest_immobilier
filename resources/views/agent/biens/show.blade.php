@@ -12,6 +12,10 @@
             {{ $bien->statut }}
         </span>
         <div class="flex gap-3">
+            <a href="{{ route('agent.biens.disponibilites.index', $bien) }}"
+   class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:opacity-90 flex items-center gap-2">
+    <i class="fas fa-clock"></i> Créneaux
+</a>
             <a href="{{ route('agent.biens.edit', $bien) }}" class="bg-[#1a3a2a] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:opacity-90 flex items-center gap-2">
                 <i class="fas fa-edit"></i> Modifier
             </a>

@@ -39,4 +39,10 @@ public function registerMediaConversions(Media $media = null): void
     {
         return $this->hasMany(Transaction::class);
     }
+    public function disponibilites(){
+    return $this->hasMany(Disponibilite::class)
+                ->where('actif', true)
+                ->orderBy('jour')
+                ->orderBy('heure_debut');
+    }
 }

@@ -93,19 +93,35 @@ Route::middleware(['auth', 'role:agent'])->group(function () {
             'update'  => 'agent.transactions.update',
             'destroy' => 'agent.transactions.destroy',
         ]);
+        // Disponibilités (créneaux de visite) par bien
+Route::get('agent/biens/{bien}/disponibilites',
+    [\App\Http\Controllers\Agent\DisponibiliteController::class, 'index'])
+    ->name('agent.biens.disponibilites.index');
+Route::post('agent/biens/{bien}/disponibilites',
+    [\App\Http\Controllers\Agent\DisponibiliteController::class, 'store'])
+    ->name('agent.biens.disponibilites.store');
+Route::delete('agent/biens/{bien}/disponibilites/{disponibilite}',
+    [\App\Http\Controllers\Agent\DisponibiliteController::class, 'destroy'])
+    ->name('agent.biens.disponibilites.destroy');
 });
 
 // ============================================================
 // CLIENT
 // ============================================================
+
+
 Route::middleware(['auth', 'role:client'])->group(function () {
     Route::get('/client/dashboard', [ClientDashboardController::class, 'index'])
         ->name('client.dashboard');
 
-    Route::get('/client/biens', [BienController::class, 'index'])->name('client.biens.index');
-    Route::get('/client/biens/{bien}', [BienController::class, 'show'])->name('client.biens.show');
-    Route::get('/client/visites', [VisiteController::class, 'index'])->name('client.visites.index');
-    Route::post('/client/visites', [VisiteController::class, 'store'])->name('client.visites.store');
+    Route::get('/client/biens',         [BienController::class, 'index'])->name('client.biens.index');
+    Route::get('/client/biens/{bien}',  [BienController::class, 'show'])->name('client.biens.show');
+
+    Route::get('/client/visites',             [\App\Http\Controllers\Client\VisiteClientController::class, 'index'])  ->name('client.visites.index');
+    Route::get('/client/visites/creneaux',    [\App\Http\Controllers\Client\VisiteClientController::class, 'creneaux'])->name('client.visites.creneaux');
+    Route::post('/client/visites',            [\App\Http\Controllers\Client\VisiteClientController::class, 'store'])  ->name('client.visites.store');
+    Route::delete('/client/visites/{visite}', [\App\Http\Controllers\Client\VisiteClientController::class, 'destroy'])->name('client.visites.destroy');
+
     Route::get('/client/profil', [ClientController::class, 'show'])->name('client.profil');
 });
 
