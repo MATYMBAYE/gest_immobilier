@@ -9,10 +9,10 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VisiteController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PublicController;
 
-// Page publique d'accueil
-Route::get('/', function () { return view('home'); })->name('home');
-
+Route::get('/', [PublicController::class, 'home'])->name('home');
+Route::get('/annonces/{bien}', [PublicController::class, 'show'])->name('biens.public.show');
 // Profil utilisateur
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -108,6 +108,11 @@ Route::post('agent/biens/{bien}/disponibilites',
 Route::delete('agent/biens/{bien}/disponibilites/{disponibilite}',
     [\App\Http\Controllers\Agent\DisponibiliteController::class, 'destroy'])
     ->name('agent.biens.disponibilites.destroy');
+
+    Route::get('/agent/demandes', [\App\Http\Controllers\Agent\DemandeController::class, 'index'])->name('agent.demandes.index');
+Route::get('/agent/demandes/{demande}', [\App\Http\Controllers\Agent\DemandeController::class, 'show'])->name('agent.demandes.show');
+Route::post('/agent/demandes/{demande}/messages', [\App\Http\Controllers\Agent\DemandeController::class, 'reply'])->name('agent.demandes.reply');
+Route::post('/agent/demandes/{demande}/cloturer', [\App\Http\Controllers\Agent\DemandeController::class, 'cloturer'])->name('agent.demandes.cloturer');
 });
 
 // ============================================================
@@ -128,6 +133,12 @@ Route::middleware(['auth', 'role:client'])->group(function () {
     Route::delete('/client/visites/{visite}', [\App\Http\Controllers\Client\VisiteClientController::class, 'destroy'])->name('client.visites.destroy');
 
     Route::get('/client/profil', [ClientController::class, 'show'])->name('client.profil');
+    Route::post('/client/biens/{bien}/demande', [\App\Http\Controllers\Client\DemandeController::class, 'store'])->name('client.demandes.store');
+Route::get('/client/demandes', [\App\Http\Controllers\Client\DemandeController::class, 'index'])->name('client.demandes.index');
+Route::get('/client/demandes/{demande}', [\App\Http\Controllers\Client\DemandeController::class, 'show'])->name('client.demandes.show');
+Route::post('/client/demandes/{demande}/messages', [\App\Http\Controllers\Client\DemandeController::class, 'reply'])->name('client.demandes.reply');
+Route::post('/client/demandes/{demande}/valider', [\App\Http\Controllers\Client\DemandeController::class, 'valider'])->name('client.demandes.valider');
+Route::get('/client/contrats/{contrat}/download', [\App\Http\Controllers\ContratController::class, 'downloadForClient'])->name('client.contrats.download');
 });
 
 require __DIR__.'/auth.php';

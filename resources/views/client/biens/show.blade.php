@@ -73,6 +73,19 @@
             </div>
         </div>
     </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+    <h2 class="font-semibold text-slate-800 mb-2">Une question sur ce bien ?</h2>
+    <p class="text-sm text-slate-500 mb-4">Envoyez un message à l'agent en charge — il pourra vous répondre et, si vous validez le bien, vous transmettre le contrat.</p>
+    <form method="POST" action="{{ route('client.demandes.store', $bien) }}" class="space-y-3">
+        @csrf
+        <textarea name="message" rows="3" required placeholder="Ex : Bonjour, ce bien est-il toujours disponible ? Pourrions-nous organiser une visite ?"
+                  class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#2d1a4a]"></textarea>
+        <button class="bg-[#2d1a4a] text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 transition flex items-center gap-2">
+            <i class="fas fa-paper-plane"></i> Envoyer ma demande
+        </button>
+    </form>
+</div>
 </div>
 
 <script>

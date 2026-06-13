@@ -10,22 +10,23 @@
             </div>
         </div>
     </div>
-    <nav class="flex-1 p-4 space-y-1">
-        @php
-        $links = [
-            ['route'=>'client.dashboard','icon'=>'fa-tachometer-alt','label'=>'Dashboard'],
-            ['route'=>'client.biens.index','icon'=>'fa-search','label'=>'Rechercher des biens'],
-            ['route'=>'client.visites.index','icon'=>'fa-calendar','label'=>'Mes Visites'],
-        ];
-        @endphp
-        @foreach($links as $l)
-        <a href="{{ route($l['route']) }}"
-           class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition text-sm hover:bg-white/10 text-white/80">
-            <i class="fas {{ $l['icon'] }} w-4 text-center"></i>
-            {{ $l['label'] }}
-        </a>
-        @endforeach
-    </nav>
+   <nav class="flex-1 p-4 space-y-1">
+    @php
+    $links = [
+        ['route'=>'client.dashboard','icon'=>'fa-tachometer-alt','label'=>'Dashboard'],
+        ['route'=>'client.biens.index','icon'=>'fa-search','label'=>'Rechercher des biens'],
+        ['route'=>'client.visites.index','icon'=>'fa-calendar','label'=>'Mes Visites'],
+        ['route'=>'client.demandes.index','icon'=>'fa-comments','label'=>'Mes demandes'],
+    ];
+    @endphp
+    @foreach($links as $l)
+    <a href="{{ route($l['route']) }}"
+       class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition text-sm hover:bg-white/10 text-white/80">
+        <i class="fas {{ $l['icon'] }} w-4 text-center"></i>
+        {{ $l['label'] }}
+    </a>
+    @endforeach
+</nav>
     <div class="p-4 border-t border-white/10">
         <form method="POST" action="{{ route('logout') }}">
             @csrf

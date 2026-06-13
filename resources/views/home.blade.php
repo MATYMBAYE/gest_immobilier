@@ -226,58 +226,56 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-                @php
-                    $featured = [
-                        ['img'=>'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=800&h=600&fit=crop','title'=>'Villa moderne avec piscine','badge'=>'Coup de cœur','badgeColor'=>'from-rose-500 to-pink-600','status'=>'À vendre','statusColor'=>'from-blue-500 to-blue-600','price'=>'185 000 000','location'=>'Almadies','beds'=>5,'baths'=>3,'area'=>220],
-                        ['img'=>'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop','title'=>'Appartement standing','badge'=>'Exclusif','badgeColor'=>'from-purple-500 to-indigo-600','status'=>'À vendre','statusColor'=>'from-blue-500 to-blue-600','price'=>'85 000 000','location'=>'Dakar Plateau','beds'=>3,'baths'=>2,'area'=>95],
-                        ['img'=>'https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800&h=600&fit=crop','title'=>'Studio moderne centre-ville','badge'=>'Nouveau','badgeColor'=>'from-emerald-500 to-teal-600','status'=>'À louer','statusColor'=>'from-orange-500 to-orange-600','price'=>'250 000','location'=>'Mermoz','beds'=>1,'baths'=>1,'area'=>32,'mois'=>true],
-                        ['img'=>'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&h=600&fit=crop','title'=>'Maison familiale avec jardin','badge'=>'Nouveau','badgeColor'=>'from-emerald-500 to-teal-600','status'=>'À vendre','statusColor'=>'from-blue-500 to-blue-600','price'=>'120 000 000','location'=>'Ngor','beds'=>4,'baths'=>2,'area'=>150],
-                    ];
-                @endphp
-
-                @foreach($featured as $i => $p)
-                <div class="fade-up opacity-0 group bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 flex flex-col" style="animation-delay: {{ $i * 0.1 }}s">
-                    <div class="relative h-56 overflow-hidden">
-                        <img src="{{ $p['img'] }}" alt="{{ $p['title'] }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-                        <div class="absolute top-4 left-4 flex flex-col gap-2">
-                            <span class="bg-gradient-to-r {{ $p['badgeColor'] }} text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-lg">{{ $p['badge'] }}</span>
-                            <span class="bg-gradient-to-r {{ $p['statusColor'] }} text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-lg">{{ $p['status'] }}</span>
-                        </div>
-
-                        <button class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-2.5 rounded-full hover:bg-white hover:scale-110 transition-all shadow-lg favorite-btn">
-                            <i class="far fa-heart text-gray-600"></i>
-                        </button>
-                    </div>
-
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="mb-3">
-                            <span class="text-2xl font-bold text-[#14204d]">{{ $p['price'] }} F CFA</span>
-                            @if(!empty($p['mois']))<span class="text-lg text-[#14204d]">/mois</span>@endif
-                        </div>
-
-                        <h3 class="text-lg font-bold text-[#14204d] mb-3 group-hover:text-[#f7b79c] transition-colors line-clamp-2 min-h-[3.5rem] flex items-start">
-                            {{ $p['title'] }}
-                        </h3>
-
-                        <p class="text-gray-600 text-sm mb-4 flex items-center gap-2">
-                            <i class="fas fa-location-dot text-[#FED9B7]"></i> {{ $p['location'] }}
-                        </p>
-
-                        <div class="flex items-center gap-5 text-gray-600 text-sm mb-6">
-                            <div class="flex items-center gap-1.5"><i class="fas fa-bed text-[#FED9B7]"></i><span class="font-medium">{{ $p['beds'] }}</span></div>
-                            <div class="flex items-center gap-1.5"><i class="fas fa-bath text-[#FED9B7]"></i><span class="font-medium">{{ $p['baths'] }}</span></div>
-                            <div class="flex items-center gap-1.5"><i class="fas fa-expand text-[#FED9B7]"></i><span class="font-medium">{{ $p['area'] }}m²</span></div>
-                        </div>
-
-                        <a href="{{ route('login') }}" class="mt-auto w-full text-center bg-gradient-to-r from-[#FED9B7] to-[#f7b79c] text-[#14204d] py-3 rounded-xl font-bold shadow-md hover:shadow-lg hover:scale-[1.02] transition-all">
-                            Voir les détails
-                        </a>
-                    </div>
-                </div>
-                @endforeach
+    @forelse($featured as $i => $bien)
+    <div class="fade-up opacity-0 group bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 flex flex-col" style="animation-delay: {{ $i * 0.1 }}s">
+        <div class="relative h-56 overflow-hidden">
+            @if($bien->getFirstMediaUrl('photos'))
+            <img src="{{ $bien->getFirstMediaUrl('photos','thumb') }}" alt="{{ $bien->adresse }}"
+                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+            @else
+            <div class="w-full h-full bg-slate-100 flex items-center justify-center">
+                <i class="fas fa-building text-slate-300 text-4xl"></i>
             </div>
+            @endif
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+            <div class="absolute top-4 left-4 flex flex-col gap-2">
+                <span class="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-lg">
+                    {{ $bien->transaction === 'Location' ? 'À louer' : 'À vendre' }}
+                </span>
+            </div>
+        </div>
+
+        <div class="p-6 flex flex-col flex-1">
+            <div class="mb-3">
+                <span class="text-2xl font-bold text-[#14204d]">{{ number_format($bien->prix,0,',',' ') }} F CFA</span>
+                @if($bien->transaction === 'Location')<span class="text-lg text-[#14204d]">/mois</span>@endif
+            </div>
+
+            <h3 class="text-lg font-bold text-[#14204d] mb-3 group-hover:text-[#f7b79c] transition-colors line-clamp-2 min-h-[3.5rem] flex items-start">
+                {{ $bien->type }} — {{ $bien->adresse }}
+            </h3>
+
+            <p class="text-gray-600 text-sm mb-4 flex items-center gap-2">
+                <i class="fas fa-location-dot text-[#FED9B7]"></i> {{ $bien->quartier }}
+            </p>
+
+            <div class="flex items-center gap-5 text-gray-600 text-sm mb-6">
+                <div class="flex items-center gap-1.5"><i class="fas fa-expand text-[#FED9B7]"></i><span class="font-medium">{{ $bien->surface }} m²</span></div>
+            </div>
+
+            <a href="{{ route('biens.public.show', $bien) }}" class="mt-auto w-full text-center bg-gradient-to-r from-[#FED9B7] to-[#f7b79c] text-[#14204d] py-3 rounded-xl font-bold shadow-md hover:shadow-lg hover:scale-[1.02] transition-all">
+                Voir les détails
+            </a>
+        </div>
+    </div>
+    @empty
+    <div class="col-span-4 text-center py-12 text-slate-400">
+        <i class="fas fa-building text-4xl mb-3 block"></i>
+        Aucun bien disponible pour le moment.
+    </div>
+    @endforelse
+</div>
 
             <div class="text-center fade-up opacity-0">
                 <a href="{{ route('login') }}" class="inline-block bg-gradient-to-r from-[#FED9B7] to-[#f7b79c] text-[#14204d] px-8 py-4 rounded-2xl font-bold shadow-lg hover:shadow-xl hover:scale-105 transition-all">

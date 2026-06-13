@@ -13,13 +13,14 @@
     <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
         @php $route = request()->route()->getName(); @endphp
         @php
-        $links = [
-            ['route'=>'agent.dashboard','icon'=>'fa-tachometer-alt','label'=>'Dashboard'],
-            ['route'=>'agent.biens.index','icon'=>'fa-building','label'=>'Mes Biens'],
-            ['route'=>'agent.clients.index','icon'=>'fa-users','label'=>'Mes Clients'],
-            ['route'=>'agent.visites.index','icon'=>'fa-calendar-check','label'=>'Mes Visites'],
-            ['route'=>'agent.transactions.index','icon'=>'fa-exchange-alt','label'=>'Transactions'],
-        ];
+       $links = [
+    ['route'=>'agent.dashboard','icon'=>'fa-tachometer-alt','label'=>'Dashboard'],
+    ['route'=>'agent.biens.index','icon'=>'fa-building','label'=>'Mes Biens'],
+    ['route'=>'agent.clients.index','icon'=>'fa-users','label'=>'Mes Clients'],
+    ['route'=>'agent.visites.index','icon'=>'fa-calendar-check','label'=>'Mes Visites'],
+    ['route'=>'agent.demandes.index','icon'=>'fa-comments','label'=>'Demandes clients'],
+    ['route'=>'agent.transactions.index','icon'=>'fa-exchange-alt','label'=>'Transactions'],
+];
         @endphp
         @foreach($links as $l)
         <a href="{{ route($l['route']) }}"

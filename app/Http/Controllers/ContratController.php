@@ -81,4 +81,16 @@ class ContratController extends Controller
             abort(403, 'Accès refusé.');
         }
     }
+    public function downloadForClient(Contrat $contrat)
+{
+    $transaction = $contrat->transaction;
+
+    abort_unless($transaction->client_id === auth()->id(), 403);
+
+    $transaction->load(['bien', 'client', 'agent']);
+
+    $pdf = Pdf::loadView('contrats.pdf', compact('transaction', 'contrat'))->setPaper('a4');
+
+    return $pdf->download('Contrat-' . $contrat->numero . '.pdf');
+}
 }

@@ -45,4 +45,8 @@ public function registerMediaConversions(Media $media = null): void
                 ->orderBy('jour')
                 ->orderBy('heure_debut');
     }
+    public function demandes()
+{
+    return $this->hasMany(Demande::class);
+}
 }
