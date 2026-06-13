@@ -6,7 +6,7 @@
 @section('content')
 <div class="max-w-4xl mx-auto">
     <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
-        <form action="{{ route('agent.biens.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+<form action="{{ route('agent.biens.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">            
             @csrf
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
@@ -75,10 +75,10 @@
                 </div>
             </div>
             <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">Photos</label>
-                <input type="file" name="photos[]" multiple accept="image/*"
-                       class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm bg-slate-50">
-            </div>
+    <label class="block text-sm font-medium text-slate-700 mb-1">Photos</label>
+    <input type="file" name="photos[]" multiple accept="image/*"
+           class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm bg-slate-50">
+</div>
             <div class="flex gap-3 pt-2">
                 <button type="submit" class="bg-[#1a3a2a] text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 transition flex items-center gap-2">
                     <i class="fas fa-save"></i> Enregistrer

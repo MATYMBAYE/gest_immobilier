@@ -38,9 +38,9 @@
                     <span class="bg-[#14204d] text-white text-xs px-3 py-1 rounded-full capitalize">{{ auth()->user()->role }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="text-sm text-red-500 hover:text-red-700 flex items-center gap-1">
+                        <!-- <button type="submit" class="text-sm text-red-500 hover:text-red-700 flex items-center gap-1">
                             <i class="fas fa-sign-out-alt"></i> Déconnexion
-                        </button>
+                        </button> -->
                     </form>
                 </div>
             </header>

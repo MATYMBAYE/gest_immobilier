@@ -19,6 +19,10 @@
         <a href="{{ route('transactions.edit', $transaction) }}" class="bg-amber-500 text-white px-4 py-2 rounded-xl text-sm hover:opacity-90 transition">
             <i class="fas fa-edit mr-1"></i> Modifier
         </a>
+        <a href="{{ route('contrats.show', $transaction) }}"
+   class="bg-amber-500 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:opacity-90 flex items-center gap-2">
+    <i class="fas fa-file-contract"></i> Contrat
+</a>
         <a href="{{ route('transactions.index') }}" class="border border-gray-200 text-slate-600 px-4 py-2 rounded-xl text-sm hover:bg-gray-50 transition">← Retour</a>
     </div>
 </div>

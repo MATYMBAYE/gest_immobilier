@@ -6,80 +6,62 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Agent;
 use App\Models\User;
+use App\Models\Client;
 use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
-   
-       
-public function run(): void
-{
+    public function run(): void
+    {
+        // ADMIN
+        User::updateOrCreate(
+            ['email' => 'admin@senhabit.com'],
+            [
+                'name'              => 'Administrateur',
+                'password'          => Hash::make('password'),
+                'role'              => 'admin',
+                'email_verified_at' => now(),
+            ]
+        );
 
+        // AGENT
+        $agentUser = User::updateOrCreate(
+            ['email' => 'agent@senhabit.com'],
+            [
+                'name'              => 'Agent Test',
+                'password'          => Hash::make('password'),
+                'role'              => 'agent',
+                'email_verified_at' => now(),
+            ]
+        );
 
-User::updateOrCreate(
-    ['email' => 'admin@senhabit.com'],
-    [
-        'name' => 'Administrateur',
-        'password' => Hash::make('password'),
-        'role' => 'admin',
-        'email_verified_at' => now()
-    ]
-);
+        Agent::updateOrCreate(
+            ['user_id' => $agentUser->id],
+            ['phone'   => '770000000']
+        );
 
-$agentUser = User::updateOrCreate(
-    ['email' => 'agent@senhabit.com'],
-    [
-        'name' => 'Agent Test',
-        'password' => Hash::make('password'),
-        'role' => 'agent',
-        'email_verified_at' => now()
-    ]
-);
+        // CLIENT
+        $clientUser = User::updateOrCreate(
+            ['email' => 'client@senhabit.com'],
+            [
+                'name'              => 'Client Test',
+                'password'          => Hash::make('password'),
+                'role'              => 'client',
+                'email_verified_at' => now(),
+            ]
+        );
 
-Agent::updateOrCreate(
-    ['user_id' => $agentUser->id],
-    [
-        'phone' => '770000000',
-    ]
-);
-
-User::updateOrCreate(
-    ['email' => 'client@senhabit.com'],
-    [
-        'name' => 'Client Test',
-        'password' => Hash::make('password'),
-        'role' => 'client',
-        'email_verified_at' => now()
-    ]
-);
-
-
-
-
-
-    // User::create([
-    //     'name' => 'Administrateur',
-    //     'email' => 'admin@senhabit.com',
-    //     'password' => Hash::make('password'),
-    //     'role' => 'admin'
-    // ]);
-
-    // User::create([
-    //     'name' => 'Agent Test',
-    //     'email' => 'agent@senhabit.com',
-    //     'password' => Hash::make('password'),
-    //     'role' => 'agent'
-    // ]);
-
-    // User::create([
-    //     'name' => 'Client Test',
-    //     'email' => 'client@senhabit.com',
-    //     'password' => Hash::make('password'),
-    //     'role' => 'client'
-    // ]);
-}
+        // ← ligne manquante qui causait le problème
+        Client::updateOrCreate(
+            ['user_id' => $clientUser->id],
+            [
+                'nom'       => 'Test',
+                'prenom'    => 'Client',
+                'email'     => 'client@senhabit.com',
+                'telephone' => '77 000 00 00',
+                'agent_id'  => null,
+            ]
+        );
+    }
     }
 

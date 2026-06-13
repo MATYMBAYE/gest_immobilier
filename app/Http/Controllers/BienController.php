@@ -9,33 +9,71 @@ use Illuminate\Support\Facades\Auth;
 class BienController extends Controller
 {
     public function index(Request $request)
-    {
-        $user = Auth::user();
+{
+    $user  = Auth::user();
+    $query = Bien::query();
 
-        $query = Bien::query();
+    if ($user->role === 'admin') {
+        // Admin voit tout
+    } elseif ($user->role === 'agent') {
+        $query->where('agent_id', $user->id);
+    } else {
+        // Client : biens disponibles + filtres
+        $query->where('statut', 'Disponible');
+        if ($request->type)        $query->where('type', $request->type);
+        if ($request->transaction) $query->where('transaction', $request->transaction);
+        if ($request->prix_max)    $query->where('prix', '<=', $request->prix_max);
+        if ($request->quartier)    $query->where('quartier', $request->quartier);
 
-        if ($user->role === 'admin') {
-            // Admin voit tout
-        } elseif ($user->role === 'agent') {
-            $query->where('agent_id', $user->id);
-        } else {
-            // Client : biens disponibles + filtres
-            $query->where('statut', 'Disponible');
-            if ($request->type)        $query->where('type', $request->type);
-            if ($request->transaction) $query->where('transaction', $request->transaction);
-            if ($request->prix_max)    $query->where('prix', '<=', $request->prix_max);
+        // ===========================================================
+        // FILTRE GÉOGRAPHIQUE — rayon en km autour d'un point GPS
+        // ?lat=14.74&lng=-17.51&distance=5
+        // ===========================================================
+        if ($request->filled('lat') && $request->filled('lng')) {
+            $lat      = (float) $request->lat;
+            $lng      = (float) $request->lng;
+            $distance = (float) ($request->distance ?? 10);
+
+            $query->whereNotNull('latitude')
+                  ->whereNotNull('longitude')
+                  ->selectRaw("
+                      biens.*,
+                      (
+                          6371 * acos(
+                              cos(radians(?))
+                              * cos(radians(latitude))
+                              * cos(radians(longitude) - radians(?))
+                              + sin(radians(?))
+                              * sin(radians(latitude))
+                          )
+                      ) AS distance
+                  ", [$lat, $lng, $lat])
+                  ->having('distance', '<=', $distance)
+                  ->orderBy('distance');
         }
-
-        $biens = $query->latest()->get();
-
-        if ($user->role === 'agent') {
-            return view('agent.biens.index', compact('biens'));
-        } elseif ($user->role === 'client') {
-            return view('client.biens.index', compact('biens'));
-        }
-
-        return view('admin.biens.index', compact('biens'));
     }
+
+    if (!$request->filled('lat')) {
+        $query->latest();
+    }
+
+    $biens = $query->get();
+
+    if ($user->role === 'agent') {
+        return view('agent.biens.index', compact('biens'));
+    } elseif ($user->role === 'client') {
+        // Liste des quartiers distincts pour le filtre
+        $quartiers = Bien::where('statut', 'Disponible')
+            ->whereNotNull('quartier')
+            ->distinct()
+            ->orderBy('quartier')
+            ->pluck('quartier');
+
+        return view('client.biens.index', compact('biens', 'quartiers'));
+    }
+
+    return view('admin.biens.index', compact('biens'));
+}
 
     public function create()
     {
