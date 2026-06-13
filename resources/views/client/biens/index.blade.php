@@ -135,6 +135,20 @@
     @endforelse
 </div>
 
+{{-- ===== Données pour la carte (calculées en PHP, hors de @json multi-lignes) ===== --}}
+@php
+    $biensMapData = $biens->map(function($b) {
+        return [
+            'lat'     => $b->latitude,
+            'lng'     => $b->longitude,
+            'adresse' => $b->adresse,
+            'type'    => $b->type,
+            'prix'    => number_format($b->prix, 0, ',', ' '),
+            'url'     => route('client.biens.show', $b),
+        ];
+    });
+@endphp
+
 {{-- ===== LEAFLET (OpenStreetMap — gratuit, sans clé API) ===== --}}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -158,14 +172,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }).addTo(carte);
 
     // ——— Marqueurs des biens ———
-    const biens = @json($biens->map(fn($b) => [
-        'lat'     => $b->latitude,
-        'lng'     => $b->longitude,
-        'adresse' => $b->adresse,
-        'type'    => $b->type,
-        'prix'    => number_format($b->prix, 0, ',', ' '),
-        'url'     => route('client.biens.show', $b),
-    ]));
+    const biens = @json($biensMapData);
 
     const iconBien = L.icon({
         iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
