@@ -84,14 +84,14 @@
         </form>
 
         <!-- Hints for demo -->
-        <div class="mt-6 p-4 bg-slate-50 rounded-xl">
+        <!-- <div class="mt-6 p-4 bg-slate-50 rounded-xl">
             <p class="text-xs font-medium text-slate-500 mb-2">Comptes de démonstration :</p>
             <div class="space-y-1 text-xs text-slate-400">
                 <p><span class="font-medium text-slate-600">Admin :</span> admin@senhabit.com / password</p>
                 <p><span class="font-medium text-slate-600">Agent :</span> agent@senhabit.com / password</p>
                 <p><span class="font-medium text-slate-600">Client :</span> client@senhabit.com / password</p>
             </div>
-        </div>
+        </div> -->
     </div>
 
     <div class="text-center mt-4">

@@ -133,7 +133,6 @@
                     {{-- Champs --}}
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 relative z-10">
                         <div class="relative group">
-                            <i class="fas fa-location-dot absolute left-4 top-1/2 -translate-y-1/2 text-[#FED9B7] z-10"></i>
                             <select class="w-full pl-12 pr-10 py-4 bg-white/10 backdrop-blur-md border-2 border-white/20 rounded-2xl focus:outline-none focus:border-[#FED9B7] transition-all appearance-none text-white font-medium hover:bg-white/20 cursor-pointer">
                                 <option class="bg-[#14204d] text-white">Ville, quartier...</option>
                                 <option class="bg-[#14204d] text-white">Dakar</option>
@@ -141,11 +140,11 @@
                                 <option class="bg-[#14204d] text-white">Saint-Louis</option>
                                 <option class="bg-[#14204d] text-white">Ziguinchor</option>
                             </select>
-                            <i class=" mx-3fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-[#FED9B7] pointer-events-none z-10"></i>
+                             <i class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-[#FED9B7] pointer-events-none z-10"></i>
+
                         </div>
 
                         <div class="relative group">
-                            <i class="fas fa-house absolute left-4 top-1/2 -translate-y-1/2 text-[#FED9B7] z-10"></i>
                             <select class="w-full pl-12 pr-10 py-4 bg-white/10 backdrop-blur-md border-2 border-white/20 rounded-2xl focus:outline-none focus:border-[#FED9B7] transition-all appearance-none text-white font-medium hover:bg-white/20 cursor-pointer">
                                 <option class="bg-[#14204d] text-white">Type de bien</option>
                                 <option class="bg-[#14204d] text-white">Appartement</option>
@@ -157,7 +156,6 @@
                         </div>
 
                         <div class="relative group">
-                            <i class="fas fa-sack-dollar absolute left-4 top-1/2 -translate-y-1/2 text-[#FED9B7] z-10"></i>
                             <select class="w-full pl-12 pr-10 py-4 bg-white/10 backdrop-blur-md border-2 border-white/20 rounded-2xl focus:outline-none focus:border-[#FED9B7] transition-all appearance-none text-white font-medium hover:bg-white/20 cursor-pointer">
                                 <option class="bg-[#14204d] text-white">Budget</option>
                                 <option class="bg-[#14204d] text-white">0 - 50M FCFA</option>
@@ -222,7 +220,7 @@
         <div class="container mx-auto px-4">
             <div class="text-center mb-16 fade-up opacity-0">
                 <h2 class="text-4xl md:text-6xl text-[#14204d] font-bold mb-4 tracking-tight">
-                    Biens en <span class="bg-gradient-to-r from-[#FED9B7] via-[#f7b79c] to-[#fef9f8] text-transparent bg-clip-text">Vedette</span>
+                    Biens en <span class="bg-gradient-to-r from-[#FED9B7] via-[#f7b79c] to-[#fef9f8]  bg-clip-text">Vedette</span>
                 </h2>
                 <p class="text-xl text-gray-600 max-w-2xl mx-auto">Découvrez notre sélection de propriétés d'exception au Sénégal</p>
             </div>

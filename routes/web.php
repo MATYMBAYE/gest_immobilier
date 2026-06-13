@@ -31,7 +31,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('clients', ClientController::class);
     Route::resource('visites', VisiteController::class);
     Route::resource('transactions', TransactionController::class);
-
+    Route::get('/transactions/{transaction}/contrat', [\App\Http\Controllers\ContratController::class, 'show'])->name('contrats.show');
+    Route::put('/transactions/{transaction}/contrat', [\App\Http\Controllers\ContratController::class, 'update'])->name('contrats.update');
+    Route::get('/transactions/{transaction}/contrat/download', [\App\Http\Controllers\ContratController::class, 'download'])->name('contrats.download');
     Route::get('/reporting', function () {
         $biens_disponibles = \App\Models\Bien::where('statut','Disponible')->count();
         $biens_reserves    = \App\Models\Bien::where('statut','Réservé')->count();
@@ -93,6 +95,9 @@ Route::middleware(['auth', 'role:agent'])->group(function () {
             'update'  => 'agent.transactions.update',
             'destroy' => 'agent.transactions.destroy',
         ]);
+        Route::get('/agent/transactions/{transaction}/contrat', [\App\Http\Controllers\ContratController::class, 'show'])->name('agent.contrats.show');
+Route::put('/agent/transactions/{transaction}/contrat', [\App\Http\Controllers\ContratController::class, 'update'])->name('agent.contrats.update');
+Route::get('/agent/transactions/{transaction}/contrat/download', [\App\Http\Controllers\ContratController::class, 'download'])->name('agent.contrats.download');
         // Disponibilités (créneaux de visite) par bien
 Route::get('agent/biens/{bien}/disponibilites',
     [\App\Http\Controllers\Agent\DisponibiliteController::class, 'index'])

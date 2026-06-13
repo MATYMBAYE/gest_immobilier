@@ -17,4 +17,8 @@ class Transaction extends Model
     public function bien()    { return $this->belongsTo(Bien::class); }
     public function client()  { return $this->belongsTo(Client::class); }
     public function agent()   { return $this->belongsTo(User::class, 'agent_id'); }
+    public function contrat()
+{
+    return $this->hasOne(Contrat::class);
+}
 }

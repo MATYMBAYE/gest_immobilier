@@ -14,6 +14,10 @@
         <div><dt class="text-slate-400">Montant</dt><dd class="font-bold text-lg">{{ number_format($transaction->montant,0,',',' ') }} FCFA</dd></div>
         <div><dt class="text-slate-400">Commission</dt><dd class="font-medium text-emerald-600">{{ number_format($transaction->commission??0,0,',',' ') }} FCFA</dd></div>
     </dl>
+        <a href="{{ route('agent.contrats.show', $transaction) }}"
+    class="bg-amber-500 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:opacity-90 flex items-center gap-2">
+        <i class="fas fa-file-contract"></i> Contrat
+    </a>
     <a href="{{ route('agent.transactions.index') }}" class="mt-5 inline-block border border-gray-200 text-slate-600 px-4 py-2 rounded-xl text-sm hover:bg-gray-50 transition">← Retour</a>
 </div>
 </div>
